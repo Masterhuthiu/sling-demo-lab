@@ -13,23 +13,44 @@ public class ItemModel {
     private String title;
 
     @ValueMapValue
+    private String badge;
+
+    @ValueMapValue
     private String note;
 
     @ValueMapValue
     private String rate;
 
+    @ValueMapValue
+    private String ctaLabel;
+
+    @ValueMapValue
+    private String ctaHref;
+
     public String getHeading() {
-        return title == null ? "(Chua co tieu de)" : "Muc: " + title;
+        return (title == null || title.isBlank()) ? "(Chua co tieu de)" : title;
+    }
+
+    public String getBadge() {
+        return (badge == null || badge.isBlank()) ? null : badge;
     }
 
     public String getNote() {
-        return note;
+        return (note == null || note.isBlank()) ? null : note;
     }
 
     public String getRateLabel() {
         if (rate == null || rate.isBlank()) {
             return null;
         }
-        return "Ty le: " + rate;
+        return "Ty le / Muc ap dung: " + rate;
+    }
+
+    public String getCtaLabel() {
+        return (ctaLabel == null || ctaLabel.isBlank()) ? null : ctaLabel;
+    }
+
+    public String getCtaHref() {
+        return (ctaHref == null || ctaHref.isBlank()) ? "#" : ctaHref;
     }
 }

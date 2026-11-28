@@ -1,5 +1,7 @@
-<div class="item" data-sly-use.model="demo.models.ItemModel">
+<article class="card" data-sly-use.model="demo.models.ItemModel">
+  <span class="badge" data-sly-test="${model.badge}">${model.badge}</span>
   <h2>${model.heading}</h2>
-  <p data-sly-test="${model.rateLabel}">${model.rateLabel}</p>
-  <p data-sly-test="${model.note}">${model.note}</p>
-</div>
+  <p class="rate" data-sly-test="${model.rateLabel}">${model.rateLabel}</p>
+  <p class="note" data-sly-test="${model.note}">${model.note}</p>
+  <a class="card-link" data-sly-test="${model.ctaLabel}" href="${model.ctaHref}">${model.ctaLabel} -&gt;</a>
+</article>

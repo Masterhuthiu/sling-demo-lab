@@ -1,10 +1,176 @@
-<html>
-<body>
-  <h1>${properties.title}</h1>
-  <p data-sly-test="${properties.description}">${properties.description}</p>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-sly-use.page="demo.models.PageModel">${page.title}</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #102a43;
+      --muted: #486581;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --primary: #0f3d5e;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand span {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f3d5e 0%, #1b5e8a 100%);
+      color: #ffffff;
+      padding: 48px 24px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 680px;
+      color: #e6f0f7;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+    .section {
+      padding: 36px 24px 48px;
+    }
+    .section-title {
+      margin: 0 0 20px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(16, 42, 67, 0.04);
+    }
+    .badge {
+      align-self: flex-start;
+      background: #fef3c7;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .rate {
+      margin: 0;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card-link {
+      margin-top: auto;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 20px 24px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body data-sly-use.page="demo.models.PageModel">
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/content/demo.html">
+        ${page.title}
+        <span>AEM-Style Sling Lab</span>
+      </a>
+      <a class="btn-primary" href="${page.ctaHref}">${page.ctaLabel}</a>
+    </div>
+  </header>
 
-  <sly data-sly-list.child="${resource.listChildren}">
-    <sly data-sly-resource="${child.path}"></sly>
-  </sly>
+  <section class="hero">
+    <div class="container">
+      <h1>${page.title}</h1>
+      <p data-sly-test="${page.description}">${page.description}</p>
+      <a class="btn-primary" href="${page.ctaHref}">${page.ctaLabel}</a>
+    </div>
+  </section>
+
+  <main id="chuong-trinh" class="section">
+    <div class="container">
+      <h2 class="section-title">Cau truc quyen loi &amp; thanh phan</h2>
+      <div class="grid" data-sly-list.child="${page.items}">
+        <sly data-sly-resource="${child.path}"></sly>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0">${page.footerText}</p>
+    </div>
+  </footer>
 </body>
 </html>
