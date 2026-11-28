@@ -1,0 +1,10 @@
+<html>
+<body>
+  <h1>${properties.title}</h1>
+  <p data-sly-test="${properties.description}">${properties.description}</p>
+
+  <sly data-sly-list.child="${resource.listChildren}">
+    <sly data-sly-resource="${child.path}"></sly>
+  </sly>
+</body>
+</html>
